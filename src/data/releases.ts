@@ -7,11 +7,71 @@ import type { ReleaseEntry } from '../types/site';
  */
 export const RELEASES: ReleaseEntry[] = [
   {
+    version: '0.1.7',
+    tag: 'v0.1.7',
+    date: '2026-11-30',
+    status: 'latest',
+    statusLabel: '最新正式版',
+    summary:
+      'Timeline 对话渲染架构全面重构与延迟工具发现机制升级：宿主侧投影归一化 Timeline 并支持按轮分页与增量合批渲染，重构右侧检查器与审批审计交互，同时引入动态 <deferred_tools> 总目录与技能正文自动预激活。',
+    highlights: [
+      '归一化 Timeline 引擎：宿主侧维护投影与按轮反向分页（默认最近 30 轮），结合按条目细粒度订阅与 rAF 合批消除长对话卡顿与贴底抖动',
+      '对话交互与检查器联动升级：用户消息靠右对齐且支持编辑重发与图片附件灯箱，只读工具步默认自动合并，右侧「改动」面板支持 Shiki Diff 视图并补齐审批审计脉冲与 Markdown 一键导出',
+      '动态 <deferred_tools> 延迟工具总目录：System Prompt 末尾稳定输出全量延迟工具目录（零硬编码、不破坏多轮 Prompt Cache），引导模型先 search_tools 再调用',
+      '技能激活自动预激活依赖工具：read_skill_file 读取技能正文后自动批量激活会话内延迟工具并在后续 <skill_activated> 消息显式告知已就绪工具集'
+    ],
+    groups: [
+      {
+        kind: 'feat',
+        label: 'Timeline 对话渲染架构与交互体验重构',
+        items: [
+          '全面重构对话数据与渲染引擎为归一化 Timeline 架构：宿主侧直接投影实时补丁并默认仅加载最近 30 轮历史，支持向上滚动按轮分页回溯；前端实现按条目细粒度订阅、单条错误边界隔离、rAF 增量合批、块级 memo 流式 Markdown（含残缺语法补全与外链安全拦截）及 ResizeObserver 无抖动贴底滚动。',
+          '升级对话区与右侧检查器联动体验：用户消息保持靠右对齐并支持历史消息编辑重发与多图附件缩略图灯箱；只读工具步骤默认自动合并；审批操作落盘为只读审计行并支持定位高亮脉冲；右侧「改动」面板新增 Shiki Diff 对比、预览巡检 DOM 布局检查、清空排队消息及一键导出对话为 Markdown。'
+        ]
+      },
+      {
+        kind: 'improve',
+        label: '动态延迟工具发现与技能预激活机制',
+        items: [
+          '在 System Prompt 末尾新增按注册表动态生成的 <deferred_tools>（available-tools-directory）总目录与工具发现说明，配合「按工具名排序」的稳定注入确保多轮对话 Prompt Cache 字节稳定，彻底消除模型在未发现延迟工具时盲调导致 `Tool xxx not found` 的报错。',
+          '增强技能正文读取流程：当 read_skill_file 成功读取 SKILL.md 后自动扫描可用延迟工具并预激活，随 <skill_activated> 系统消息注入已激活工具列表；同步在 GitHub Release v0.1.7 发布 Windows (x64) 与 macOS (Apple Silicon) 双端安装包及 Ed25519 签名清单（共 10 个资产）。'
+        ]
+      }
+    ],
+    assets: [
+      {
+        id: 'v0.1.7-win-x64',
+        platform: 'win-x64',
+        label: 'Windows (x64)',
+        arch: 'x64 · NSIS 安装程序',
+        filename: 'Lacewing v0.1.7 · Windows 安装包 (.exe)',
+        sizeText: '175.4 MB',
+        sha256: 'eb1efb47a49ae49813bb971954c5960b7a84dd6b728503a865a57e8bdde888e5',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.7/lacewing-agent-0.1.7-win-x64.exe',
+        note: '原始大小 183,945,101 字节 · 免 Node 免导证书，支持应用内一键升级'
+      },
+      {
+        id: 'v0.1.7-mac-arm64',
+        platform: 'mac-arm64',
+        label: 'macOS (Apple Silicon)',
+        arch: 'arm64 · DMG 磁盘映像',
+        filename: 'Lacewing v0.1.7 · macOS 安装包 (.dmg)',
+        sizeText: '188.4 MB',
+        sha256: '6aaa414ff84da8af37ca4354f54d96f6dc08c0dc0b94c5b9865af567c0c72679',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.7/lacewing-agent-0.1.7-mac-arm64.dmg',
+        note: '原始大小 197,595,131 字节 · 需拖入「应用程序」再打开；暂未发布 Intel Mac 包'
+      }
+    ],
+    releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.1.7'
+  },
+  {
     version: '0.1.6',
     tag: 'v0.1.6',
     date: '2026-11-27',
-    status: 'latest',
-    statusLabel: '最新正式版',
+    status: 'previous',
+    statusLabel: '历史正式版',
     summary:
       '会话恢复与 Agent Host 启动稳定性修复：修复主进程共享模块被拆分至 chunks 子目录后恢复历史会话报错找不到 agent-host.js 的问题，并修复子进程启动失败时握手永久挂起的问题。',
     highlights: [
@@ -577,7 +637,7 @@ export const RELEASES: ReleaseEntry[] = [
         sha256: 'c5e5b2a2c2c9f3f2f7241a16712651f7c2aa31f09b2f312aaefa1e178de6e2b2',
         downloadPath:
           'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.0.10/lacewing-agent-0.0.10-mac-arm64.dmg',
-        note: '原始大小 189,502,898 字节 · macOS 独立安装助手验收基础版（建议优先下载最新 v0.1.6）'
+        note: '原始大小 189,502,898 字节 · macOS 独立安装助手验收基础版（建议优先下载最新 v0.1.7）'
       }
     ],
     releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.0.10'
