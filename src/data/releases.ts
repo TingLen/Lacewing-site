@@ -7,11 +7,71 @@ import type { ReleaseEntry } from '../types/site';
  */
 export const RELEASES: ReleaseEntry[] = [
   {
+    version: '0.1.8',
+    tag: 'v0.1.8',
+    date: '2026-12-01',
+    status: 'latest',
+    statusLabel: '最新正式版',
+    summary:
+      '后端方法知识库 v2 行为卡片与租户隔离扩展能力上线：为全量 565 个标准后端方法补齐零源码泄漏的结构化行为逻辑卡片，建立增量蒸馏与发版同步门禁，并支持按租户上下文热加载本地定制扩展包。',
+    highlights: [
+      'Schema v2 后端行为卡片：565 个标准 @PluginMethod 全量补齐业务目的、执行步骤、前置校验、查询过滤、数据副作用、参数/返回说明与配置依赖，让 Agent 真正理解后端业务逻辑',
+      '检索与详情按需分层：`search_backend_methods` / `get_backend_method_spec` 支持 `detail` 分级、读写表拆分及全局参数/字典关联检索，兼顾命中精度与上下文体积控制',
+      '自动化增量维护与发版门禁：内置 `backend-knowledge:auto` 与 `backend-knowledge:check` 增量更新及落盘一致性校验，并接入发版前硬门禁防止知识漂移',
+      '按租户隔离的定制扩展包：公共安装包保持零跨户污染与零源码泄漏，运行时按当前会话租户上下文自动从本机用户目录热合并对应定制方法知识'
+    ],
+    groups: [
+      {
+        kind: 'feat',
+        label: '后端方法知识库 v2 与按租户隔离扩展包',
+        items: [
+          '将后端标准 @PluginMethod 知识库升级至 Schema v2，通过独立行为分片为全部 14 类业务域、565 个标准方法生成结构化业务行为卡片，并配合反泄漏校验确保标准安装包零原始 Java/SQL 源码暴露；升级检索与契约查询工具支持摘要/全量双档输出与参数/字典关联检索。',
+          '引入按租户隔离的定制知识扩展包（Tenant Overlay）能力与全量扫描构建工具：公共知识库严格排除租户定制包；本机用户目录支持独立生成与一键全量刷新多租户扩展包，运行时按当前会话租户自动热加载并隔离合并。'
+        ]
+      },
+      {
+        kind: 'improve',
+        label: '知识库增量自动化与发版同步门禁',
+        items: [
+          '补齐 `backend-knowledge:auto` 与 `backend-knowledge:check` 自动化同步工具链，实现源码变更增量重蒸馏、失效条目清理与产物一致性校验，并接入桌面端构建警告与 `release:prepare` 发版硬门禁。',
+          '同步在 GitHub Release v0.1.8 发布 Windows (x64) 与 macOS (Apple Silicon) 双端安装包及 Ed25519 签名清单（共 10 个资产）。'
+        ]
+      }
+    ],
+    assets: [
+      {
+        id: 'v0.1.8-win-x64',
+        platform: 'win-x64',
+        label: 'Windows (x64)',
+        arch: 'x64 · NSIS 安装程序',
+        filename: 'Lacewing v0.1.8 · Windows 安装包 (.exe)',
+        sizeText: '175.2 MB',
+        sha256: 'b35bb3b2bc4ebd8d422a4246272a00a4d98cfd8a1b981c422b84d7cc6812a2b9',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.8/lacewing-agent-0.1.8-win-x64.exe',
+        note: '原始大小 183,729,430 字节 · 免 Node 免导证书，支持应用内一键升级'
+      },
+      {
+        id: 'v0.1.8-mac-arm64',
+        platform: 'mac-arm64',
+        label: 'macOS (Apple Silicon)',
+        arch: 'arm64 · DMG 磁盘映像',
+        filename: 'Lacewing v0.1.8 · macOS 安装包 (.dmg)',
+        sizeText: '188.6 MB',
+        sha256: 'fb4bdc66ca853652d1c7d4d1aa4bba3ae7a1522d5f9b4c6e2480afa54babc9fe',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.8/lacewing-agent-0.1.8-mac-arm64.dmg',
+        note: '原始大小 197,756,147 字节 · 需拖入「应用程序」再打开；暂未发布 Intel Mac 包'
+      }
+    ],
+    releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.1.8'
+  },
+  {
     version: '0.1.7',
     tag: 'v0.1.7',
     date: '2026-11-30',
-    status: 'latest',
-    statusLabel: '最新正式版',
+    status: 'previous',
+    statusLabel: '历史正式版',
     summary:
       'Timeline 对话渲染架构全面重构与延迟工具发现机制升级：宿主侧投影归一化 Timeline 并支持按轮分页与增量合批渲染，重构右侧检查器与审批审计交互，同时引入动态 <deferred_tools> 总目录与技能正文自动预激活。',
     highlights: [
@@ -637,7 +697,7 @@ export const RELEASES: ReleaseEntry[] = [
         sha256: 'c5e5b2a2c2c9f3f2f7241a16712651f7c2aa31f09b2f312aaefa1e178de6e2b2',
         downloadPath:
           'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.0.10/lacewing-agent-0.0.10-mac-arm64.dmg',
-        note: '原始大小 189,502,898 字节 · macOS 独立安装助手验收基础版（建议优先下载最新 v0.1.7）'
+        note: '原始大小 189,502,898 字节 · macOS 独立安装助手验收基础版（建议优先下载最新 v0.1.8）'
       }
     ],
     releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.0.10'
