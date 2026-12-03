@@ -7,11 +7,71 @@ import type { ReleaseEntry } from '../types/site';
  */
 export const RELEASES: ReleaseEntry[] = [
   {
+    version: '0.1.9',
+    tag: 'v0.1.9',
+    date: '2026-12-03',
+    status: 'latest',
+    statusLabel: '最新正式版',
+    summary:
+      '预览窗口受控只读交互闭环、长会话上下文重锚与工具按域休眠上线：支持在停靠预览中自动点开抽屉/弹窗、切换 Tab 与输入查询验证，压缩后实时重锚未提交草稿，并全面修复 E2E 测试套件与同步文档官网口径。',
+    highlights: [
+      '预览受控只读交互（`interact_preview`）：支持自动打开抽屉/弹窗子页面、切换 Tab、填写搜索条件并触发查询/重置及关闭浮层，内置 DOM 危险/提交按钮预拦截、后端非只读拦截与导航拦截三层防写护栏',
+      '长会话压缩重锚与脏页重复折叠：上下文压缩（Compaction）后实时重锚未提交脏页、左导、设置与画布草稿状态，同一脏页重复读取时自动折叠旧副本防止上下文膨胀',
+      '工具按域空闲休眠与伴随唤醒：`tool_search` 召回延迟写工具时自动伴随激活同域校验/提交工具，长会话空闲冷域按轮次及压缩事件自动休眠并保护有未提交草稿的活跃域',
+      'E2E 全量恢复与双仓口径对齐：16 套 E2E（159 项）全量适配归一化 Timeline 并 100% 通过，同步更新 139 项工具目录与 9 类在线 JS 说明'
+    ],
+    groups: [
+      {
+        kind: 'feat',
+        label: '预览受控只读交互闭环（interact_preview）',
+        items: [
+          '打通主进程 CDP 只读 DOM 交互器与 `interact_preview` 工具，支持点击打开抽屉/弹窗、切换 Tab、向 React 受控输入框写入查询条件并回车查询、以及关闭浮层；交互后自动等待接口静默并输出跨主页面与关联子页面的 Auto-Reconcile 请求对齐及 DOM 几何检查报告。',
+          '建立三层防写护栏：DOM 侧预拦截危险/删除/保存/提交/弹窗确认按钮与文件上传下载控件，网络侧拦截非只读业务请求，导航侧阻断跳转登录页与外链，确保预览验证零真实写库风险。'
+        ]
+      },
+      {
+        kind: 'improve',
+        label: '长会话上下文治理、E2E 修复与官网同步',
+        items: [
+          '新增 `workspace-anchor` 在上下文压缩后按预算重锚未提交草稿与预览自检状态；新增 `tool-hibernation` 对延迟工具域实施空闲休眠与同域生命周期工具伴随唤醒；同一脏页多次读取时自动折叠已被取代的旧 Schema 结果。',
+          '修复 E2E 套件对 Timeline 架构的适配（16 文件 159 用例全通过）并补齐 `typecheck:e2e` / `test:e2e` / `test:evals` 脚本；同步在 GitHub Release v0.1.9 发布 Windows (x64) 与 macOS (Apple Silicon) 双端安装包及 Ed25519 签名清单（共 10 个资产）。'
+        ]
+      }
+    ],
+    assets: [
+      {
+        id: 'v0.1.9-win-x64',
+        platform: 'win-x64',
+        label: 'Windows (x64)',
+        arch: 'x64 · NSIS 安装程序',
+        filename: 'Lacewing v0.1.9 · Windows 安装包 (.exe)',
+        sizeText: '175.2 MB',
+        sha256: 'aa6cf1e03225523b2089b6a8928538457ab4005c1613311df6a52ece59fe7664',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.9/lacewing-agent-0.1.9-win-x64.exe',
+        note: '原始大小 183,734,601 字节 · 免 Node 免导证书，支持应用内一键升级'
+      },
+      {
+        id: 'v0.1.9-mac-arm64',
+        platform: 'mac-arm64',
+        label: 'macOS (Apple Silicon)',
+        arch: 'arm64 · DMG 磁盘映像',
+        filename: 'Lacewing v0.1.9 · macOS 安装包 (.dmg)',
+        sizeText: '188.6 MB',
+        sha256: '796ca249eef0204492bd00ea47f367fc6dd4a42bcee76e41290327a5140c612a',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.9/lacewing-agent-0.1.9-mac-arm64.dmg',
+        note: '原始大小 197,766,428 字节 · 需拖入「应用程序」再打开；暂未发布 Intel Mac 包'
+      }
+    ],
+    releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.1.9'
+  },
+  {
     version: '0.1.8',
     tag: 'v0.1.8',
     date: '2026-12-01',
-    status: 'latest',
-    statusLabel: '最新正式版',
+    status: 'previous',
+    statusLabel: '历史正式版',
     summary:
       '后端方法知识库 v2 行为卡片与租户隔离扩展能力上线：为全量 565 个标准后端方法补齐零源码泄漏的结构化行为逻辑卡片，建立增量蒸馏与发版同步门禁，并支持按租户上下文热加载本地定制扩展包。',
     highlights: [

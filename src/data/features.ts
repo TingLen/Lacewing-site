@@ -25,9 +25,9 @@ export const PILLARS: PillarData[] = [
           '读取页面组、主子页面与实体字段，按规则增删改移组件、扩展表单/表格列、同步维护移动端卡片与导航入口。'
       },
       {
-        title: '8 类在线 JS 精准读写与静态检查',
+        title: '9 类在线 JS 精准读写与静态检查',
         detail:
-          '覆盖区块、表格列、工具栏/行按钮、表单字段/动作、详情与卡片 8 类脚本位点，写回前自动校验语法与 ctx 上下文边界。'
+          '覆盖区块、表格列、工具栏/行按钮、表单字段/动作、详情、卡片与表单动态值映射（form_value_mapping）9 类脚本位点，写回前自动校验语法与 ctx 上下文边界。'
       },
       {
         title: '大屏 Dashboard 与打印标签自由画布',
@@ -129,8 +129,8 @@ export const BENTO_FEATURES: BentoFeature[] = [
   {
     id: 'bento-js',
     icon: 'terminal',
-    title: '8 类在线 JS 脚本',
-    summary: '精准读写区块/表格/表单/详情 8 类脚本位点，写入前完成静态沙箱检查。',
+    title: '9 类在线 JS 脚本',
+    summary: '精准读写区块/表格/表单/详情/动态值映射（form_value_mapping）9 类脚本位点，写入前完成静态沙箱检查。',
     guideAnchor: 'boundaries'
   },
   {
