@@ -7,11 +7,420 @@ import type { ReleaseEntry } from '../types/site';
  */
 export const RELEASES: ReleaseEntry[] = [
   {
+    version: '0.1.16',
+    tag: 'v0.1.16',
+    date: '2026-12-09',
+    status: 'latest',
+    statusLabel: '最新正式版',
+    summary:
+      '全面 UI/UX 升级（Design System v3 · Quiet Precision）与划词旁路追问上线：重构极简聚焦新建舞台、低噪多环境标识、全局 5 秒撤销条与全能命令面板，同时支持在主对话中划词发起物理只读的旁路追问与独立附件隔离。',
+    highlights: [
+      'Design System v3 与极简聚焦新建舞台：建立单源主题引擎与 4 级中性表面阶梯，移除新建页多余引导卡片与重复环境标签，严格对齐 800px 空间连续性并默认保留冬季飘雪特效（外观页可一键切换）',
+      '低噪多环境标识：废除彩色圆点与多药丸堆叠，常规环境采用主题单色排版，仅受保护环境以暖琥珀盾标自然提示「写回需确认」',
+      '全局 5 秒撤销条与全站无冲突快捷键：普通会话、旁路追问、记忆条目、自定义环境、模型连接、附件与恢复默认外观均升级为可撤销体验（支持 ⌘Z / Ctrl+Z）；升级 ⌘K 命令面板并新增 ⌘/ 快捷键速查弹窗',
+      '划词旁路追问（Side Questions）与独立附件隔离：在任意消息上划词或按 ⌘J 发起旁路追问，全程物理只读隔离不污染主会话草稿，支持独立附件目录、旁路优先联合只读检索与双向溯源引用芯片'
+    ],
+    groups: [
+      {
+        kind: 'feat',
+        label: '全面 UI/UX 升级（Design System v3 · Quiet Precision）',
+        items: [
+          '重构单源主题引擎与 4 级中性表面阶梯，修复浅色主题表面层次并收束语义色，统一按钮、键帽、状态胶囊、分段控件、折叠区块及空态/报错态/骨架加载原语；默认保留输入舱冬季飘雪与冰霜边框视觉，并支持在「设置 → 外观与主题」一键关闭。',
+          '新建会话页升级为极简聚焦舞台（共享 800px 主内容列宽），移除多余引导卡片与输入舱底部重复环境芯片；废除彩色圆点与多药丸堆叠，常规环境采用主题单色微图标排版，仅受保护环境以暖琥珀盾标提示「写回需确认」。',
+          '上线全局 5 秒撤销条（悬停暂停、非输入焦点按 ⌘Z / Ctrl+Z 快捷撤销），将普通会话、旁路追问、记忆条目、自定义环境、模型连接、附件与恢复默认外观升级为可撤销体验；升级 ⌘K 全能命令面板并建立全站无冲突快捷键表（含 ⌘/ 快捷键速查弹窗与 Esc 分层退出）。',
+          '统一顶栏 48px 与右侧检查器二级栏 38px 节奏，优化 Markdown 代码块吸顶头、改动审阅、文件树、实时预览、旁路面板与设置中心各分区交互。'
+        ]
+      },
+      {
+        kind: 'feat',
+        label: '划词旁路追问与独立附件隔离',
+        items: [
+          '支持在主对话消息中划词发起旁路追问（或按 ⌘J 唤起），在检查器侧边栏以锚点徽章与流式增量回答独立深挖细节，全程受物理只读工具白名单与只读持久化 Store 代理隔离，绝不污染主会话草稿与写状态。',
+          '每个旁路线程拥有独立附件目录，支持单独上传与预览，并在检索时按「旁路优先 + 主会话兜底」有序联合只读；同步重构引用芯片与附件卡片，支持 side_note / quote 保真抽取、双轨注入与点击双向溯源。',
+          '新增分支已加载工具自动恢复：主会话与旁路会话均按分支顺序重放工具变更，自动恢复未休眠的合法延迟工具并严守只读与危险工具隔离红线；同步在 GitHub Release v0.1.16 发布 Windows (x64) 与 macOS (Apple Silicon) 双端安装包及 Ed25519 签名清单（共 10 个资产）。'
+        ]
+      }
+    ],
+    assets: [
+      {
+        id: 'v0.1.16-win-x64',
+        platform: 'win-x64',
+        label: 'Windows (x64)',
+        arch: 'x64 · NSIS 安装程序',
+        filename: 'Lacewing v0.1.16 · Windows 安装包 (.exe)',
+        sizeText: '175.4 MB',
+        sha256: '1fd2b03f9e20fdca2c9a68a2d8cf10423a77f6c90a15fff38eab84b54ab75771',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.16/lacewing-agent-0.1.16-win-x64.exe',
+        note: '原始大小 183,904,541 字节 · 免 Node 免导证书，支持应用内一键升级'
+      },
+      {
+        id: 'v0.1.16-mac-arm64',
+        platform: 'mac-arm64',
+        label: 'macOS (Apple Silicon)',
+        arch: 'arm64 · DMG 磁盘映像',
+        filename: 'Lacewing v0.1.16 · macOS 安装包 (.dmg)',
+        sizeText: '188.8 MB',
+        sha256: '0247645af5a995ce9b9f9c1b575a585ea996e1c9d4a2f7691554f33133509aaf',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.16/lacewing-agent-0.1.16-mac-arm64.dmg',
+        note: '原始大小 197,957,467 字节 · 需拖入「应用程序」再打开；暂未发布 Intel Mac 包'
+      }
+    ],
+    releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.1.16'
+  },
+  {
+    version: '0.1.15',
+    tag: 'v0.1.15',
+    date: '2026-12-08',
+    status: 'previous',
+    statusLabel: '历史正式版',
+    summary:
+      '本地 Daemon Bridge、lacewing CLI 与前后端离线知识库全量同步：桌面端新增无头驻留与本地鉴权桥接，外部开发智能体可零大模型 Key 复用已授权环境与 154 项受控工具，同步扩展前端组件目录至 66 项、后端方法库至 570 项。',
+    highlights: [
+      '单实例双态架构与本地 Daemon Bridge：新增 --daemon-headless 零窗口后台驻留模式与 0600 权限本地 UDS / Named Pipe 鉴权桥接，平台凭据全程隔离在主进程内不出进程',
+      '通用 lacewing CLI 与跨生态 SKILL.md：外部 Coding Agent 可直接复用已授权环境调用全部 154 项受控业务工具、无头实时预览抓包与截图落盘，并经主窗口或独立置顶确认窗完成带外人工审批',
+      '前后端离线知识库全量对齐：前端组件目录同步更新至 66 个页面组件与画布物料（含 18 个远程业务插件）；后端方法知识库同步升级至 74 个标准 Handler / 570 个标准 @PluginMethod（行为卡片 570/570 全覆盖）'
+    ],
+    groups: [
+      {
+        kind: 'feat',
+        label: '本地 Daemon Bridge 与 lacewing CLI',
+        items: [
+          '桌面端新增单实例双态架构（GUI 模式与 --daemon-headless 无头后台模式，空闲 30 分钟且无脏草稿自动休眠），通过 0600 权限保护的本地 Unix Domain Socket / Windows Named Pipe 与 256 位随机密钥暴露鉴权桥接，确保平台凭据不落地、不出主进程。',
+          '新增零 Electron 依赖的 @lacewing-agent/cli 与跨生态 SKILL.md：外部开发智能体无需配置 Lacewing 内部大模型 Key，即可复用已授权环境调用全部 154 项受控工具（支持关键词跨命名空间检索、@file 入参与大输出落盘）、执行无头预览抓包与截图落盘，并由带外人工确认窗把关高危写操作。'
+        ]
+      },
+      {
+        kind: 'improve',
+        label: '前后端知识库全量同步与发布资产',
+        items: [
+          '前端组件目录（component-catalog.json）同步更新至 66 个页面组件与画布物料，远程业务插件扩展至 18 个（新增领退料拣货/接收、排产任务甘特图、成品入库接收、扫码车间作业并同步检验批创建最新规格）；后端方法知识库同步升级至 lowcode-next dev@99fadc7b（74 个标准 Handler / 570 个标准 @PluginMethod，行为卡片 570/570 全量对齐）。',
+          '同步在 GitHub Release v0.1.15 发布 Windows (x64) 与 macOS (Apple Silicon) 双端安装包及 Ed25519 签名清单（共 10 个资产）。'
+        ]
+      }
+    ],
+    assets: [
+      {
+        id: 'v0.1.15-win-x64',
+        platform: 'win-x64',
+        label: 'Windows (x64)',
+        arch: 'x64 · NSIS 安装程序',
+        filename: 'Lacewing v0.1.15 · Windows 安装包 (.exe)',
+        sizeText: '175.3 MB',
+        sha256: 'e4f024494d0c95e84636dd07a14dfdff1324dc6ecf47e9a5271ffb30a6da54f8',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.15/lacewing-agent-0.1.15-win-x64.exe',
+        note: '原始大小 183,806,325 字节 · 免 Node 免导证书，支持应用内一键升级'
+      },
+      {
+        id: 'v0.1.15-mac-arm64',
+        platform: 'mac-arm64',
+        label: 'macOS (Apple Silicon)',
+        arch: 'arm64 · DMG 磁盘映像',
+        filename: 'Lacewing v0.1.15 · macOS 安装包 (.dmg)',
+        sizeText: '188.7 MB',
+        sha256: 'a256d7ee816ba3e55b095398d2fce012fb8a36503cba591a4a3875ec03967b12',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.15/lacewing-agent-0.1.15-mac-arm64.dmg',
+        note: '原始大小 197,865,243 字节 · 需拖入「应用程序」再打开；暂未发布 Intel Mac 包'
+      }
+    ],
+    releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.1.15'
+  },
+  {
+    version: '0.1.14',
+    tag: 'v0.1.14',
+    date: '2026-12-04',
+    status: 'previous',
+    statusLabel: '历史正式版',
+    summary:
+      '批量新增实体字段 add_entity_fields 与本轮同类批量同意审批机制上线：支持单次汇总确认批量新增最多 100 个字段，并为增量类写工具引入按作用域隔离且自动回收授权的本轮批量放行体验。',
+    highlights: [
+      '批量新增实体字段（add_entity_fields）：支持单次为同一实体提交最多 100 个字段，单次预检去重冲突校验、仅弹出一张汇总确认卡，顺序写入遇错即停并清晰汇报进度',
+      '通用「本轮同类全部同意」审批机制：覆盖元数据建实体/加字段/约束、定时任务、标签与大屏新建/改名/启停等增量写工具，按目标作用域细粒度隔离并在本轮结束时自动回收授权',
+      '高危与受保护边界不降级：删除、回滚、整页/设置提交与应用更新继续保持逐次确认，受保护环境批量同意仍须通过环境名二次确认门禁'
+    ],
+    groups: [
+      {
+        kind: 'feat',
+        label: '批量加字段与本轮同类批量同意机制',
+        items: [
+          '在 metadata 命名空间新增 add_entity_fields 批量加字段工具，支持一次为同一实体提交最多 100 个字段：预检阶段单次拉取存量字段并完成批内去重、存量冲突与类型规则校验，仅弹出一张汇总确认卡片；执行阶段按顺序写入，遇错即停并清晰汇报已成功、失败原因与未执行清单，写后自动刷新页面实体字段缓存。',
+          '引入通用「本轮同类全部同意」审批机制：针对增量/可重复类写工具支持按目标作用域细粒度批量放行，自动放行条目完整保留时间线「已自动批准」审计记录并写入会话日志，在当前轮次结束、新消息开始、中止或会话关闭时自动回收授权。'
+        ]
+      },
+      {
+        kind: 'improve',
+        label: '安全边界保障与发布资产',
+        items: [
+          '删除、回滚、整页/设置提交、应用更新等高危操作继续保持逐次人工确认；受保护环境下批量同意仍受环境名二次确认门禁保护，并将 add_entity_fields 纳入许可写工具门禁与中文标签体系。',
+          '同步在 GitHub Release v0.1.14 发布 Windows (x64) 与 macOS (Apple Silicon) 双端安装包及 Ed25519 签名清单（共 10 个资产）。'
+        ]
+      }
+    ],
+    assets: [
+      {
+        id: 'v0.1.14-win-x64',
+        platform: 'win-x64',
+        label: 'Windows (x64)',
+        arch: 'x64 · NSIS 安装程序',
+        filename: 'Lacewing v0.1.14 · Windows 安装包 (.exe)',
+        sizeText: '175.3 MB',
+        sha256: '00a8e2fc114cb72338df54a27f8b85cf4b951edb824f10afe33052a77ddcc864',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.14/lacewing-agent-0.1.14-win-x64.exe',
+        note: '原始大小 183,807,052 字节 · 免 Node 免导证书，支持应用内一键升级'
+      },
+      {
+        id: 'v0.1.14-mac-arm64',
+        platform: 'mac-arm64',
+        label: 'macOS (Apple Silicon)',
+        arch: 'arm64 · DMG 磁盘映像',
+        filename: 'Lacewing v0.1.14 · macOS 安装包 (.dmg)',
+        sizeText: '188.6 MB',
+        sha256: 'f6bf8644a66482cf26d698a0afdc3e5e57d19488d589824f69cc029687f8b8a9',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.14/lacewing-agent-0.1.14-mac-arm64.dmg',
+        note: '原始大小 197,798,496 字节 · 需拖入「应用程序」再打开；暂未发布 Intel Mac 包'
+      }
+    ],
+    releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.1.14'
+  },
+  {
+    version: '0.1.13',
+    tag: 'v0.1.13',
+    date: '2026-12-04',
+    status: 'previous',
+    statusLabel: '历史正式版',
+    summary:
+      '数据模型元数据安全增量管理、左导与页面级联删除回滚、应用设置删除与 admin 成员管理及远程前端插件独立删除上线，所有写入与删除均具备备份快照与严格防误删边界。',
+    highlights: [
+      '数据模型元数据安全增量管理（metadata 命名空间）：支持查询实体/字段详情及经确认后的新建实体、修改描述、新增字段、添加唯一约束与刷新 DDL，严格禁止物理删表、删字段与 test-sql',
+      '左导与页面级联删除及快照回滚：新增 delete_navigation_item，禁止直删非空分组，删除页面时自动采集主页面与关联抽屉子页面快照并支持回滚重建与 ID 重映射',
+      '字典、参数、角色安全删除与 admin 成员管理：新增 delete_dict / delete_dict_item / delete_param / delete_app_role（附影响提示），放开内置 admin 角色成员增删',
+      '远程前端插件独立删除与恢复：新增 delete_web_plugin，删除前自动备份 .tar.gz 至本机并核验引用，支持无本地工程目录下直接从本机备份恢复上线'
+    ],
+    groups: [
+      {
+        kind: 'feat',
+        label: '元数据增量管理与左导/页面级联删除回滚',
+        items: [
+          '新增 metadata 命名空间（8 个工具），支持只读查询实体列表、实体与字段详情，以及经管理员鉴权与人工确认后的新建实体、更新描述/备注、新增字段、添加唯一约束和刷新 DDL（写后自动刷新页面实体字段缓存）；物理删表、物理删字段、test-sql、系统审计列与 *_text 翻译列保持严格禁止。',
+          '新增 delete_navigation_item 工具：禁止直接删除非空分组；删除 COMMON_PAGE 时自动采集主页面及关联 INNER_PAGE 抽屉子页面快照，提交后级联清理，回滚时按快照重建分组/页面层级并自动重映射子页 ID。'
+        ]
+      },
+      {
+        kind: 'feat',
+        label: '设置删除、admin 成员管理与插件独立删除',
+        items: [
+          '新增 delete_dict、delete_dict_item、delete_param 与 delete_app_role（结合存量页面与后端用法索引提示影响），放开 admin 内置角色的成员增删（仍禁止改名、删除与改页面/按钮权限，且继续不接管租户级角色），并完善 resolve_app_settings 按快照重建已删配置与清理当次新建项。',
+          '新增 delete_web_plugin 工具，删除前自动下载 .tar.gz 到本机备份并核验存量页面引用、先停用再删除，支持后续通过 restore_plugin 直接从本机备份恢复上线；同步在 GitHub Release v0.1.13 发布双端安装包及 Ed25519 签名清单（共 10 个资产）。'
+        ]
+      }
+    ],
+    assets: [
+      {
+        id: 'v0.1.13-win-x64',
+        platform: 'win-x64',
+        label: 'Windows (x64)',
+        arch: 'x64 · NSIS 安装程序',
+        filename: 'Lacewing v0.1.13 · Windows 安装包 (.exe)',
+        sizeText: '175.3 MB',
+        sha256: 'cdc305d026a489f4c71fff04ad7a6215b2f678e8e4f2f552569ad2a8e4714e52',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.13/lacewing-agent-0.1.13-win-x64.exe',
+        note: '原始大小 183,793,530 字节 · 免 Node 免导证书，支持应用内一键升级'
+      },
+      {
+        id: 'v0.1.13-mac-arm64',
+        platform: 'mac-arm64',
+        label: 'macOS (Apple Silicon)',
+        arch: 'arm64 · DMG 磁盘映像',
+        filename: 'Lacewing v0.1.13 · macOS 安装包 (.dmg)',
+        sizeText: '188.6 MB',
+        sha256: '06bf9702351a0128ea3dffd833b6951e0cabf69d28694683899356ecf4861b37',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.13/lacewing-agent-0.1.13-mac-arm64.dmg',
+        note: '原始大小 197,798,250 字节 · 需拖入「应用程序」再打开；暂未发布 Intel Mac 包'
+      }
+    ],
+    releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.1.13'
+  },
+  {
+    version: '0.1.12',
+    tag: 'v0.1.12',
+    date: '2026-12-04',
+    status: 'previous',
+    statusLabel: '历史正式版',
+    summary:
+      '应用更新服务插件 OSS 备份删旧重建闭环与独立 delete_plugin 工具上线：确保应用市场新版服务插件可靠覆盖写入，并在全场景异常下支持从本机校验备份自动回滚重建。',
+    highlights: [
+      '应用更新服务插件安全闭环：update_app 前自动下载已启用服务插件旧 .jar 到本机并校验魔数与 SHA-256，依次停用删除旧版后再执行更新并核验版本与 ossId 变化',
+      '全场景自动回滚重建与断点恢复：停用/删除失败、无新版本或新版未含原插件时自动上传本机 .jar 备份并重建启用，支持 401/断网后的 resolve_app_update 受限恢复',
+      '多版本插件优先匹配与独立 delete_plugin 工具：同 pluginId 多版本共存时优先启用最新版本，并新增先备份校验再停用删除的独立插件删除工具'
+    ],
+    groups: [
+      {
+        kind: 'feat',
+        label: '服务插件备份重建闭环与 delete_plugin 工具',
+        items: [
+          '升级 update_app 流程：更新前自动获取已启用服务插件签名链接，下载旧 .jar 到本机并校验 ZIP/JAR 魔数与 SHA-256；校验通过后依次停用界面插件、停用并删除服务插件（含同 pluginId 历史停用行），确保应用市场新版服务插件准确覆盖写入并汇报版本与 ossId 变化。',
+          '新增受管理员权限与人工确认卡片保护的独立 delete_plugin 工具，支持对指定服务插件（service）或界面插件（web）先下载备份校验，再执行停用与删除。'
+        ]
+      },
+      {
+        kind: 'fix',
+        label: '全场景回滚保护、多版本修复与发布资产',
+        items: [
+          '补齐全场景自动回滚重建与断点恢复：若停用/删除失败、平台提示已是最新版本、更新失败或新版商店未包含原服务插件，自动从本机 .jar 备份重新上传、新增并启用，同时支持 401/断网暂停后的 resolve_app_update 恢复；修复同 pluginId 多版本共存时未优先启用最新版本的问题。',
+          '同步在 GitHub Release v0.1.12 发布 Windows (x64) 与 macOS (Apple Silicon) 双端安装包及 Ed25519 签名清单（共 10 个资产）。'
+        ]
+      }
+    ],
+    assets: [
+      {
+        id: 'v0.1.12-win-x64',
+        platform: 'win-x64',
+        label: 'Windows (x64)',
+        arch: 'x64 · NSIS 安装程序',
+        filename: 'Lacewing v0.1.12 · Windows 安装包 (.exe)',
+        sizeText: '175.2 MB',
+        sha256: '7b1858628b9f9361a2e991bd9d1542ca180fcf8fe60f217fe4a56a4eff7e6204',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.12/lacewing-agent-0.1.12-win-x64.exe',
+        note: '原始大小 183,751,028 字节 · 免 Node 免导证书，支持应用内一键升级'
+      },
+      {
+        id: 'v0.1.12-mac-arm64',
+        platform: 'mac-arm64',
+        label: 'macOS (Apple Silicon)',
+        arch: 'arm64 · DMG 磁盘映像',
+        filename: 'Lacewing v0.1.12 · macOS 安装包 (.dmg)',
+        sizeText: '188.6 MB',
+        sha256: '1c83e9b35b05f7942d23db6f0a6862eb48104989afb2feaf6a5fc1d9b08bd853',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.12/lacewing-agent-0.1.12-mac-arm64.dmg',
+        note: '原始大小 197,778,804 字节 · 需拖入「应用程序」再打开；暂未发布 Intel Mac 包'
+      }
+    ],
+    releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.1.12'
+  },
+  {
+    version: '0.1.11',
+    tag: 'v0.1.11',
+    date: '2026-12-04',
+    status: 'previous',
+    statusLabel: '历史正式版',
+    summary:
+      '冬季限定输入舱飘雪彩蛋与玻璃窗花冰霜特效上线：在输入舱顶缘呈现细腻飘雪与键入弹跳动画、边角凝结可自动退隐的冰蓝窗花霜纹，并在外观设置中提供独立持久化开关。',
+    highlights: [
+      '输入舱冬季飘雪彩蛋（默认开启）：顶部呈现柔和飘落雪花与起伏积雪轮廓，输入字符时雪点轻盈弹跳并伴随细腻雪粒滑落',
+      '玻璃窗花与键入渐隐动效：边角凝结羽状冰蓝霜纹且中央保持干净留白，键入文字时顺脉柔和退隐、停顿后缓缓重新凝结，兼容双主题与系统减少动态效果设置',
+      '外观设置独立开关：在「设置 → 外观与主题」支持随时一键启停，并在主题导入/导出配置中保持持久化'
+    ],
+    groups: [
+      {
+        kind: 'feat',
+        label: '输入舱冬季飘雪彩蛋与玻璃窗花特效',
+        items: [
+          '新增冬季输入舱飘雪特效（默认开启）：输入框顶缘持续飘落雪花并形成柔和起伏积雪轮廓，输入字符时雪点从雪脊轻盈弹跳并伴随微弹与极细雪粒滑落渐隐。',
+          '输入舱右上角与左下角内沿凝结冰蓝羽状窗花霜纹，中央阅读与书写区保持清爽留白；键入时冰花柔和退隐、停顿后重新凝结，同时兼容浅色/深色主题与 prefers-reduced-motion 偏好。'
+        ]
+      },
+      {
+        kind: 'improve',
+        label: '外观设置持久化与发布资产',
+        items: [
+          '在「设置 → 外观与主题」新增独立冬季飘雪特效开关，支持随时一键关闭或开启，并在主题导出/导入 JSON 配置中持久化保存。',
+          '同步在 GitHub Release v0.1.11 发布 Windows (x64) 与 macOS (Apple Silicon) 双端安装包及 Ed25519 签名清单（共 10 个资产）。'
+        ]
+      }
+    ],
+    assets: [
+      {
+        id: 'v0.1.11-win-x64',
+        platform: 'win-x64',
+        label: 'Windows (x64)',
+        arch: 'x64 · NSIS 安装程序',
+        filename: 'Lacewing v0.1.11 · Windows 安装包 (.exe)',
+        sizeText: '175.2 MB',
+        sha256: '91f20111c01ff9a23cf2d4d01c199ed0e060f2c1644dfad9f3e0da73d6aee4a8',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.11/lacewing-agent-0.1.11-win-x64.exe',
+        note: '原始大小 183,742,463 字节 · 免 Node 免导证书，支持应用内一键升级'
+      },
+      {
+        id: 'v0.1.11-mac-arm64',
+        platform: 'mac-arm64',
+        label: 'macOS (Apple Silicon)',
+        arch: 'arm64 · DMG 磁盘映像',
+        filename: 'Lacewing v0.1.11 · macOS 安装包 (.dmg)',
+        sizeText: '188.6 MB',
+        sha256: '0c3a9ef0a56ed4045989c15a8cdfed921ec576a0d068d4284eb231eca59365ba',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.11/lacewing-agent-0.1.11-mac-arm64.dmg',
+        note: '原始大小 197,762,173 字节 · 需拖入「应用程序」再打开；暂未发布 Intel Mac 包'
+      }
+    ],
+    releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.1.11'
+  },
+  {
+    version: '0.1.10',
+    tag: 'v0.1.10',
+    date: '2026-12-03',
+    status: 'previous',
+    statusLabel: '历史正式版',
+    summary:
+      '修复选项型系统参数选中校验提示与工具约束说明：拆分未勾选与单选超限两条精确报错，避免多选参数误触发单选提示并减少无效试错。',
+    highlights: [
+      '精确拆分 choice 选项型系统参数校验提示：区分「至少勾选一项」与「单选模式仅能选一项」，消除多选参数误报',
+      '完善 save_param 工具与 options[].selected 字段说明：明确默认选中规则并在未指定默认值时引导先向用户确认'
+    ],
+    groups: [
+      {
+        kind: 'fix',
+        label: '选项型系统参数校验与工具约束优化',
+        items: [
+          '将选项型系统参数原本合并的校验报错拆分为两条精确提示：未勾选任何选项时明确提示至少需有一项 selected: true，仅 multiSelect: false 且勾选多项时提示单选限制，避免多选参数误触发单选报错提示并造成多轮试错。',
+          '补齐 save_param 工具描述与 options[].selected 参数规则说明，明确至少勾选一项与单选仅一项要求，并在用户未指定默认选中项时引导先确认再配置；同步在 GitHub Release v0.1.10 发布双端安装包及 Ed25519 签名清单（共 10 个资产）。'
+        ]
+      }
+    ],
+    assets: [
+      {
+        id: 'v0.1.10-win-x64',
+        platform: 'win-x64',
+        label: 'Windows (x64)',
+        arch: 'x64 · NSIS 安装程序',
+        filename: 'Lacewing v0.1.10 · Windows 安装包 (.exe)',
+        sizeText: '175.2 MB',
+        sha256: '3d096f9da641df9bdd0a6486190b2c2b1b2f570b7701f9befdcc91f3e2b07f2c',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.10/lacewing-agent-0.1.10-win-x64.exe',
+        note: '原始大小 183,734,700 字节 · 免 Node 免导证书，支持应用内一键升级'
+      },
+      {
+        id: 'v0.1.10-mac-arm64',
+        platform: 'mac-arm64',
+        label: 'macOS (Apple Silicon)',
+        arch: 'arm64 · DMG 磁盘映像',
+        filename: 'Lacewing v0.1.10 · macOS 安装包 (.dmg)',
+        sizeText: '188.6 MB',
+        sha256: '283d474ae83a3cd2e2db46c1c6cd256879463275ef7a41fb15fbc421f86ab84a',
+        downloadPath:
+          'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.1.10/lacewing-agent-0.1.10-mac-arm64.dmg',
+        note: '原始大小 197,766,602 字节 · 需拖入「应用程序」再打开；暂未发布 Intel Mac 包'
+      }
+    ],
+    releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.1.10'
+  },
+  {
     version: '0.1.9',
     tag: 'v0.1.9',
     date: '2026-12-03',
-    status: 'latest',
-    statusLabel: '最新正式版',
+    status: 'previous',
+    statusLabel: '历史正式版',
     summary:
       '预览窗口受控只读交互闭环、长会话上下文重锚与工具按域休眠上线：支持在停靠预览中自动点开抽屉/弹窗、切换 Tab 与输入查询验证，压缩后实时重锚未提交草稿，并全面修复 E2E 测试套件与同步文档官网口径。',
     highlights: [
@@ -757,7 +1166,7 @@ export const RELEASES: ReleaseEntry[] = [
         sha256: 'c5e5b2a2c2c9f3f2f7241a16712651f7c2aa31f09b2f312aaefa1e178de6e2b2',
         downloadPath:
           'https://github.com/TingLen/Lacewing-agent-release/releases/download/v0.0.10/lacewing-agent-0.0.10-mac-arm64.dmg',
-        note: '原始大小 189,502,898 字节 · macOS 独立安装助手验收基础版（建议优先下载最新 v0.1.8）'
+        note: '原始大小 189,502,898 字节 · macOS 独立安装助手验收基础版（建议优先下载顶部最新正式版）'
       }
     ],
     releaseUrl: 'https://github.com/TingLen/Lacewing-agent-release/releases/tag/v0.0.10'

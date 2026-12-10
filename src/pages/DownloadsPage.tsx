@@ -15,7 +15,7 @@ interface DownloadsPageProps {
 
 export function DownloadsPage({ onNavigate }: DownloadsPageProps) {
   const recommendedPlatform = detectPlatform();
-  const latestRelease = RELEASES.find((r) => r.status === 'latest') ?? RELEASES[1];
+  const latestRelease = RELEASES.find((r) => r.status === 'latest') ?? RELEASES[0];
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Windows 优先排序，兼顾 macOS Apple Silicon 用户

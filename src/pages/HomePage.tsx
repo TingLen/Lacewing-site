@@ -17,7 +17,7 @@ const FEATURED_FAQ_IDS = new Set([
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const preferredPlatform = detectPlatform();
-  const latestRelease = RELEASES.find((r) => r.status === 'latest') ?? RELEASES[1];
+  const latestRelease = RELEASES.find((r) => r.status === 'latest') ?? RELEASES[0];
   const preferredAsset =
     latestRelease?.assets.find((a) => a.platform === preferredPlatform) ??
     latestRelease?.assets.find((a) => a.platform === 'win-x64') ??
@@ -99,7 +99,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="lw-shot-frame overflow-hidden">
               <img
                 src="/screenshots/hero-workbench.png"
-                alt="Lacewing 桌面工作台主界面：应用工作区侧栏、常用能力入口与对话输入框"
+                alt="Lacewing 桌面工作台主界面：应用工作区侧栏、低噪环境标识与极简聚焦对话输入框"
                 className="block h-auto w-full"
               />
             </div>
@@ -123,7 +123,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 每处改动先入本地草稿，核对清晰再提交
               </h2>
               <p className="mt-4 text-[15.5px] leading-[1.85] text-[var(--lw-ink-muted)]">
-                读取页面家族与实体模型后，修改自动归集到右侧未提交队列。在线脚本写回前先完成静态检查，同时提供纸白与极简暗夜两种日常外观。
+                读取页面家族与实体模型后，修改自动归集到右侧未提交队列；阅读长回复时也能划词发起只读旁路追问，不打断主线草稿。在线脚本写回前先完成静态检查，并提供纸白与极简暗夜两种日常外观。
               </p>
             </div>
             <div className="lg:col-span-7">
@@ -155,9 +155,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </h2>
               <p className="mt-4 text-[15.5px] leading-[1.85] text-[var(--lw-ink-muted)]">
                 无需先提交结构即可在右侧直接渲染本地草稿，支持 390×844 移动端画框、点选页面元素引用，以及结合请求抓包的接口排错。
-              </p>
-              <p className="mt-3 text-xs text-[var(--lw-ink-subtle)]">
-                注：右侧停靠预览与零重载切换已合入主线，将在下个正式版本打包上线。
               </p>
             </div>
             <div className="lg:order-1 lg:col-span-7">
@@ -220,7 +217,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 多环境彼此隔离，受保护写入先输名确认
               </h2>
               <p className="mt-4 text-[15.5px] leading-[1.85] text-[var(--lw-ink-muted)]">
-                测试、UAT 与客户生产环境的登录凭据与工作区互相独立，Token 绝不进入对话上下文；向受保护环境提交参数或页面变更时，须手工输全环境名二次确认。
+                测试、UAT 与客户生产环境的登录凭据与工作区互相独立，Token 绝不进入对话上下文；常规环境保持低噪排版，仅受保护环境以暖琥珀盾标提示，写回前须手工输全环境名二次确认。
               </p>
             </div>
             <div className="lg:col-span-7">
@@ -233,8 +230,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   },
                   {
                     src: '/screenshots/feat-sidebar-env.png',
-                    alt: '工作台左下角多环境隔离切换面板与授权状态标识',
-                    label: '多环境隔离 · 授权切换'
+                    alt: '工作台左下角多环境隔离切换面板与低噪受保护环境标识',
+                    label: '多环境隔离 · 低噪切换'
                   }
                 ]}
               />
@@ -290,7 +287,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 草稿先于写入
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--lw-forest-muted)]">
-                无论是新增表格列还是配置系统参数，所有改动均先形成本地差异与预览草稿，经你核对后再执行写回。
+                无论是新增表格列还是配置系统参数，写回均先经本地差异与实时预览核对；会话、记忆与附件等轻量删除默认提供 5 秒快捷撤销，少些反复弹窗打扰。
               </p>
             </div>
 
@@ -308,7 +305,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 边界清晰可控
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--lw-forest-muted)]">
-                不绕过权限体系，也不代劳直接修改底层数据库表结构；所有技能与运行日志均通过图形界面清晰触达。
+                不绕过平台权限与元数据边界，绝不执行物理删表或删字段；高频操作可通过 ⌘K 命令面板直达，技能与运行日志均通过图形界面清晰触达。
               </p>
             </div>
           </div>

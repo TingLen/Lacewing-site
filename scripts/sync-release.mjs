@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 const REPO = 'TingLen/Lacewing-agent-release';
 const API_URL =
   process.env.LACEWING_RELEASE_API_URL ||
-  `https://api.github.com/repos/${REPO}/releases?per_page=10`;
+  `https://api.github.com/repos/${REPO}/releases?per_page=30`;
 const OUTPUT_PATH = resolve(process.cwd(), 'src/data/releases.generated.json');
 const DRY_RUN = process.argv.includes('--dry-run');
 

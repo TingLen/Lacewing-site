@@ -54,9 +54,9 @@ export const PILLARS: PillarData[] = [
       '应用管理员可通过对话完成系统参数、字典排序、角色与按钮权限、ERP 参数核对及定时任务维护，告别手工逐页翻找。',
     bullets: [
       {
-        title: '系统参数与数据字典全流程维护',
+        title: '系统参数、数据字典与元数据安全增量管理',
         detail:
-          '支持系统参数分页条件检索、新增编辑与批量启停；创建字典与选项后支持一键生成字典项排序草稿并回读核验。'
+          '支持系统参数与数据字典全流程维护（含排序草稿与安全删除），并支持经管理员确认后的新建实体、批量新增字段、唯一约束与刷新 DDL。'
       },
       {
         title: '应用角色成员与 WEB/APP 按钮权限联动',
@@ -88,16 +88,16 @@ export const PILLARS: PillarData[] = [
       '右侧停靠实时预览、独立窗口零重载热切换与后端方法静态知识库协同工作，再通过双层记忆与 Skill 持续贴合团队习惯。',
     bullets: [
       {
-        title: '右侧停靠实时预览与独立窗口零重载切换',
+        title: '右侧停靠实时预览、受控交互与划词旁路追问',
         detail:
-          '右侧检查器集成「改动审阅 / 会话文件 / 实时预览」，支持弹出独立窗口与吸回侧栏零重载热切换、点选元素插入 @节点 与 390×844 手机真机画框。',
+          '右侧检查器统一承载「改动审阅 / 会话文件 / 实时预览 / 旁路追问」，支持独立窗口零重载热切换、三层防写只读交互、点选 @节点、390×844 手机画框及物理只读的划词旁路追问。',
         isNew: true,
         badgeText: 'NEW'
       },
       {
         title: '后端方法静态知识库与请求录制排查',
         detail:
-          '内嵌 lowcode-next 后端方法静态知识库，按需检索触发条件与参数约定；结合预览抓包与离线请求体推导精准定位接口异常。',
+          '内嵌 lowcode-next 后端方法静态知识库（74 个标准 Handler / 570 个 Method），按需检索行为逻辑与入参约定；结合预览抓包与离线请求体推导精准定位接口异常。',
         isNew: true,
         badgeText: 'NEW'
       },
@@ -168,8 +168,8 @@ export const BENTO_FEATURES: BentoFeature[] = [
   {
     id: 'bento-preview',
     icon: 'eye',
-    title: '停靠预览与热切换',
-    summary: '右侧实时预览、弹出独立窗零重载切换、@节点点选与 390×844 手机画框。',
+    title: '停靠预览与旁路追问',
+    summary: '右侧实时预览、受控只读交互、@节点点选、390×844 手机画框及划词只读旁路追问。',
     isNew: true,
     badgeText: 'NEW',
     guideAnchor: 'preview'
@@ -284,8 +284,8 @@ export const QUICK_START_STEPS: QuickStartStep[] = [
     title: '发送首条对话或引用 Skill',
     summary:
       '选定目标应用后用中文描述需求，或键入 / 调用在技能文件夹中维护的团队规范模板，在预览确认后写回。',
-    detailLinkLabel: '查看 Skill 与提示词示例',
-    guideAnchor: 'prompts'
+    detailLinkLabel: '查看 Skill 与使用指引',
+    guideAnchor: 'skills'
   }
 ];
 

@@ -21,7 +21,8 @@ lacewing-site/
 │   ├── illustrations/          # 两幅草蛉水彩手绘插画（Hero 纸本图 + 中场小品图）
 │   └── screenshots/            # 9 张真实桌面端 2× 工作台截图
 ├── scripts/
-│   └── postbuild-routes.mjs    # 构建后生成 /downloads /guide /changelog /404.html 静态入口
+│   ├── postbuild-routes.mjs    # 构建后生成 /downloads /guide /changelog /404.html 静态入口
+│   └── sync-release.mjs        # 从 GitHub Releases 拉取公开版本元数据（支持 --dry-run）
 └── src/
     ├── App.tsx                 # 多路由导航、滚动锚点定位与主题持久化
     ├── styles/
@@ -31,7 +32,7 @@ lacewing-site/
     │   ├── siteConfig.ts       # 站点配置、GitHub 真实下载源及平台检测（Windows 优先）
     │   ├── features.ts         # 核心能力与工程常见问答数据
     │   ├── guideData.ts        # 8 章节全中文使用指南
-    │   └── releases.ts         # v0.0.10 ~ v0.0.12 正式版与主线预览记录
+    │   └── releases.ts         # v0.0.10 ~ v0.1.16 历代正式版发行记录与资产校验
     ├── components/
     │   ├── Navbar.tsx          # 温暖半透明顶栏（含风格切换与常驻下载入口）
     │   ├── StackedShowcase.tsx # 莫兰迪画框双卡层叠实景切换器
@@ -39,7 +40,7 @@ lacewing-site/
     │   ├── PixelLogo.tsx       # 纸感 / 像素双态绿草蛉图标
     │   └── PixelIcons.tsx      # 精简矢量平台图标集
     └── pages/
-        ├── HomePage.tsx        # 首页（Hero + 四组极简实景 + 三栏承诺带 + 手绘与 4 项问答）
+        ├── HomePage.tsx        # 首页（Hero + 四组极简实景 + 草蛉中场小品 + 三栏承诺带 + 4 项常见确认）
         ├── DownloadsPage.tsx   # /downloads 安装包下载、SHA-256 校验与放行指南
         ├── GuidePage.tsx       # /guide 左侧目录（琥珀指针）+ 无边框正文
         └── ChangelogPage.tsx   # /changelog 极简版本时间线

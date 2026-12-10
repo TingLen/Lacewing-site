@@ -31,7 +31,7 @@ export function ChangelogPage({ onNavigate }: ChangelogPageProps) {
               版本更新日志
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--lw-ink-muted)]">
-              严格区分已公开可下载的正式版安装包与待合入发布的主线预览功能。当前推荐直接下载 {siteConfig.latestVersion}。
+              按版本完整记录每一代正式版的改动细节、双端安装包与 SHA-256 校验摘要。当前推荐直接下载 {siteConfig.latestVersion}。
             </p>
           </div>
 
