@@ -1,7 +1,5 @@
 export type PageRoute = '/' | '/downloads' | '/guide' | '/changelog';
 
-export type SiteTheme = 'modern' | 'pixel';
-
 export type PlatformKey = 'mac-arm64' | 'win-x64';
 
 export type PillarId = 'build' | 'config' | 'inspect';
@@ -187,8 +185,6 @@ export interface GuideSection {
 export interface NavbarProps {
   currentRoute: PageRoute;
   currentAnchor?: string;
-  theme: SiteTheme;
-  onChangeTheme: (theme: SiteTheme) => void;
   onNavigate: (route: PageRoute, anchor?: string) => void;
 }
 

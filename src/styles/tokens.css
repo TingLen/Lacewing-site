@@ -1,75 +1,77 @@
-/* Lacewing 温暖纸感社论设计令牌（默认 modern 暖纸森林绿 + 可选 pixel 纸墨像素） */
-:root,
-html[data-site-theme='modern'] {
-  --lw-bg: #F8F6F0;
-  --lw-surface: #FCFBF7;
-  --lw-surface-muted: #F2EFE7;
-  --lw-surface-code: #EFECE3;
-  --lw-ink: #1C1B19;
-  --lw-ink-muted: #57544D;
-  --lw-ink-subtle: #807B72;
-  --lw-border: rgba(28, 27, 25, 0.14);
-  --lw-border-soft: rgba(28, 27, 25, 0.08);
-  --lw-shadow: rgba(28, 27, 25, 0.12);
+/*
+ * Lacewing 全站设计令牌：冷银建筑画廊 × 深松青精密工作台（Architectural Silver & Deep Verdigris）
+ *
+ * 严格约束：
+ * 1. 全站最多 2 种字体族（--lw-font-sans + --lw-font-mono）
+ * 2. Hero 以下严格锁定 3 级正文字号（--text-heading / --text-body / --text-sm），最低 14px（0.875rem）
+ * 3. 所有文字/背景组合满足 WCAG AA >= 4.5:1 对比度
+ */
+:root {
+  /* 浅色建筑画廊表面（冷建筑石色，彻底告别暖米白） */
+  --lw-bg: #f5f7f6;
+  --lw-surface: #ffffff;
+  --lw-surface-muted: #ebf0ee;
+  --lw-surface-code: #edf2f0;
+  --lw-ink: #0d1916;
+  --lw-ink-muted: #3d4e49;
+  --lw-ink-subtle: #536660;
+  --lw-border: rgba(13, 25, 22, 0.14);
+  --lw-border-strong: rgba(13, 25, 22, 0.24);
+  --lw-border-soft: rgba(13, 25, 22, 0.08);
 
-  /* 主强调色：森林墨绿 + 鼠尾草辅助绿 */
-  --lw-accent: #1E3A2F;
-  --lw-accent-hover: #152B22;
-  --lw-accent-sage: #2D6A4F;
-  --lw-accent-soft: #E8F0EA;
-  --lw-accent-fg: #FCFBF7;
+  /* 深松青黑曜石建筑画幅（Hero、安全守卫沉浸带、页脚） */
+  --lw-dark-bg: #0a1613;
+  --lw-dark-surface: #11221d;
+  --lw-dark-surface-2: #182f28;
+  --lw-dark-ink: #f2f7f5;
+  --lw-dark-ink-muted: #b4c8c1;
+  --lw-dark-ink-subtle: #88a29a;
+  --lw-dark-border: rgba(242, 247, 245, 0.14);
+  --lw-dark-border-soft: rgba(242, 247, 245, 0.08);
 
-  /* 辅助暖琥珀（目录指针与警示边线） */
-  --lw-warm: #C88A36;
-  --lw-warm-soft: #FAF1DF;
-  --lw-warm-fg: #1C1B19;
+  /* 页脚专用更深一阶黑曜石 */
+  --lw-footer-bg: #07110e;
 
-  --lw-danger: #B94A39;
-  --lw-danger-soft: #FAE8E5;
+  /* 品牌唯一强调色：精密松青（浅底）与通透翅脉明翠（深底） */
+  --lw-accent: #0b6b4f;
+  --lw-accent-hover: #08543e;
+  --lw-accent-soft: #e1f2ec;
+  --lw-accent-fg: #ffffff;
 
-  /* 森林绿承诺带 + 深炭苔绿页脚（区别于冷黑或李紫） */
-  --lw-forest: #1E3A2F;
-  --lw-forest-ink: #F5F2EB;
-  --lw-forest-muted: rgba(245, 242, 235, 0.78);
-  --lw-footer-bg: #262B27;
-  --lw-footer-ink: #F5F2EB;
-  --lw-footer-muted: rgba(245, 242, 235, 0.68);
+  --lw-accent-bright: #42d9a2;
+  --lw-accent-bright-hover: #5ee3b2;
+  --lw-accent-bright-fg: #061c15;
 
-  --lw-font-editorial: 'Lora', 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif;
-  --lw-font-pixel: 'Silkscreen', 'JetBrains Mono', monospace;
+  /* 真实语义警示色（仅用于受保护环境提示、文档 Callout 与边界限制） */
+  --lw-warn: #9a5b13;
+  --lw-warn-surface: #fbf4e8;
+  --lw-warn-border: #d48a29;
+  --lw-danger: #b33a2e;
+  --lw-danger-surface: #fceceb;
+
+  /* 严格 2 套字体族（均本地打包，零外网依赖） */
+  --lw-font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
+    'Microsoft YaHei', system-ui, -apple-system, sans-serif;
   --lw-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --lw-font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
-}
 
-html[data-site-theme='pixel'] {
-  --lw-bg: #F4F3EE;
-  --lw-surface: #FCFBF7;
-  --lw-surface-muted: #EAE8E0;
-  --lw-surface-code: #EFECE3;
-  --lw-ink: #181A18;
-  --lw-ink-muted: #525852;
-  --lw-ink-subtle: #707770;
-  --lw-border: #181A18;
-  --lw-border-soft: #C9C7BE;
-  --lw-shadow: #181A18;
+  /* 豁免级展示字号（仅用于顶栏品牌字标与页面主 h1） */
+  --lw-text-wordmark: 1.375rem;
+  --lw-text-hero: clamp(2.75rem, 6vw, 4.75rem);
+  --lw-text-page-title: clamp(2rem, 3.6vw, 2.75rem);
 
-  --lw-accent: #22784B;
-  --lw-accent-hover: #195D3A;
-  --lw-accent-sage: #22784B;
-  --lw-accent-soft: #D6F5E3;
-  --lw-accent-fg: #FFFFFF;
+  /* Hero 以下严格锁定的 3 级正文字号令牌（全站严禁 < 14px 文字） */
+  --text-heading: clamp(1.75rem, 2.5vw, 2.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
 
-  --lw-warm: #D98A16;
-  --lw-warm-soft: #FDF1D6;
-  --lw-warm-fg: #181A18;
+  /* 动效曲线与节拍 */
+  --lw-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --lw-duration-fast: 160ms;
+  --lw-duration-base: 220ms;
 
-  --lw-danger: #C94A38;
-  --lw-danger-soft: #FBE6E3;
-
-  --lw-forest: #181A18;
-  --lw-forest-ink: #FCFBF7;
-  --lw-forest-muted: rgba(252, 251, 247, 0.78);
-  --lw-footer-bg: #181A18;
-  --lw-footer-ink: #FCFBF7;
-  --lw-footer-muted: rgba(252, 251, 247, 0.68);
+  /* 空间与圆角 */
+  --lw-radius-sm: 8px;
+  --lw-radius-md: 12px;
+  --lw-radius-lg: 18px;
+  --lw-nav-height: 68px;
 }

@@ -1,24 +1,15 @@
 <!doctype html>
-<html lang="zh-CN" data-site-theme="modern">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A1613" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Lacewing — 面向 LC-IDE 的桌面端 AI 开发与配置工作台</title>
+    <title>Lacewing | 面向 LC-IDE 的桌面端 AI 开发与配置工作台</title>
     <meta
       name="description"
-      content="Lacewing 是面向 LC-IDE 的桌面端 AI 开发与配置工作台。自然语言提需求，本地生成草稿，经停靠预览与差异确认后安全写回。"
+      content="Lacewing 是面向 LC-IDE 的桌面端 AI 开发与配置工作台。用自然语言生成本地草稿，经停靠实时预览与差异审批后安全写回目标环境。"
     />
-    <script>
-      (function () {
-        try {
-          var saved = window.localStorage.getItem('lacewing-site-theme');
-          document.documentElement.dataset.siteTheme = saved === 'pixel' ? 'pixel' : 'modern';
-        } catch (e) {
-          document.documentElement.dataset.siteTheme = 'modern';
-        }
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>
